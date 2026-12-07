@@ -1,0 +1,19 @@
+.github/workflows/ci.yaml
+  h_b23a6a8439c0dd 114-118
+README.md
+  h_b23a6a8439c0dd 1,3,5-6,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "015b1de8051d63102a6493b753bfac5356da9a7e",
+  "prompts": {},
+  "humans": {
+    "h_44235ea8856697": {
+      "author": "Dariusz Ruminski <dariusz.ruminski@gmail.com>"
+    },
+    "h_b23a6a8439c0dd": {
+      "author": "unknown"
+    }
+  }
+}
