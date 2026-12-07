@@ -125,6 +125,7 @@ final class StrictUnifiedDiffOutputBuilderIntegrationTest extends TestCase
         $this->cleanUpTempFiles();
     }
 
+    /** @dataProvider provideFilePairs */
     #[DataProvider('provideFilePairs')]
     public function testIntegrationUsingPHPFileInVendorGitApply(string $fileFrom, string $fileTo): void
     {
@@ -143,6 +144,7 @@ final class StrictUnifiedDiffOutputBuilderIntegrationTest extends TestCase
         $this->doIntegrationTestGitApply($diff, $from);
     }
 
+    /** @dataProvider provideFilePairs */
     #[DataProvider('provideFilePairs')]
     public function testIntegrationUsingPHPFileInVendorPatch(string $fileFrom, string $fileTo): void
     {
@@ -163,6 +165,9 @@ final class StrictUnifiedDiffOutputBuilderIntegrationTest extends TestCase
 
     /**
      * @param null|array<string, mixed> $options
+     * @dataProvider provideBasicDiffGeneration
+     * @dataProvider provideOutputBuildingCases
+     * @dataProvider provideSample
      */
     #[DataProvider('provideBasicDiffGeneration')]
     #[DataProvider('provideOutputBuildingCases')]
@@ -174,6 +179,9 @@ final class StrictUnifiedDiffOutputBuilderIntegrationTest extends TestCase
 
     /**
      * @param null|array<string, mixed> $options
+     * @dataProvider provideBasicDiffGeneration
+     * @dataProvider provideOutputBuildingCases
+     * @dataProvider provideSample
      */
     #[DataProvider('provideBasicDiffGeneration')]
     #[DataProvider('provideOutputBuildingCases')]
@@ -183,6 +191,9 @@ final class StrictUnifiedDiffOutputBuilderIntegrationTest extends TestCase
         $this->doIntegrationTestPatch($expected, $from, $to);
     }
 
+    /**
+     * @dataProvider provideBasicDiffGeneration
+     */
     #[DataProvider('provideBasicDiffGeneration')]
     public function testIntegrationDiffOutputBuilderVersusDiffCommand(string $diff, string $from, string $to): void
     {

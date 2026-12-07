@@ -354,6 +354,7 @@ EOF
      * @param list<array{0: mixed, 1: int}>        $expected
      * @param array<int|string, int|string>|string $from
      * @param array<int|string, int|string>|string $to
+     * @dataProvider arrayProvider
      */
     #[DataProvider('arrayProvider')]
     public function testArrayRepresentationOfDiffCanBeRendered(array $expected, array|string $from, array|string $to): void
@@ -361,6 +362,7 @@ EOF
         $this->assertSame($expected, $this->differ->diffToArray($from, $to));
     }
 
+    /** @dataProvider textProvider */
     #[DataProvider('textProvider')]
     public function testTextRepresentationOfDiffCanBeRendered(string $expected, string $from, string $to): void
     {
@@ -384,6 +386,7 @@ EOF
 
     /**
      * @param list<string> $expected
+     * @dataProvider provideSplitStringByLinesCases
      */
     #[DataProvider('provideSplitStringByLinesCases')]
     public function testSplitStringByLines(array $expected, string $input): void

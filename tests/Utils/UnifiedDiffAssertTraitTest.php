@@ -52,6 +52,9 @@ final class UnifiedDiffAssertTraitTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider provideValidCases
+     */
     #[DataProvider('provideValidCases')]
     public function testValidCases(string $diff): void
     {

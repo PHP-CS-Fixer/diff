@@ -552,6 +552,7 @@ final class StrictUnifiedDiffOutputBuilderTest extends TestCase
 
     /**
      * @param array<string, mixed> $options
+     * @dataProvider provideOutputBuildingCases
      */
     #[DataProvider('provideOutputBuildingCases')]
     public function testOutputBuilding(string $expected, string $from, string $to, array $options): void
@@ -564,6 +565,7 @@ final class StrictUnifiedDiffOutputBuilderTest extends TestCase
 
     /**
      * @param array<string, mixed> $options
+     * @dataProvider provideSample
      */
     #[DataProvider('provideSample')]
     public function testSample(string $expected, string $from, string $to, array $options): void
@@ -579,6 +581,9 @@ final class StrictUnifiedDiffOutputBuilderTest extends TestCase
         $this->assertValidUnifiedDiffFormat($diff);
     }
 
+    /**
+     * @dataProvider provideBasicDiffGeneration
+     */
     #[DataProvider('provideBasicDiffGeneration')]
     public function testBasicDiffGeneration(string $expected, string $from, string $to): void
     {
@@ -591,7 +596,10 @@ final class StrictUnifiedDiffOutputBuilderTest extends TestCase
         $this->assertSame($expected, $diff);
     }
 
-    /** @param array<string, mixed> $config */
+    /**
+     * @param array<string, mixed> $config
+     * @dataProvider provideConfiguredDiffGeneration
+     */
     #[DataProvider('provideConfiguredDiffGeneration')]
     public function testConfiguredDiffGeneration(string $expected, string $from, string $to, array $config = []): void
     {
@@ -785,7 +793,10 @@ final class StrictUnifiedDiffOutputBuilderTest extends TestCase
         ]);
     }
 
-    /** @param array<string, mixed> $invalidConfig */
+    /**
+     * @param array<string, mixed> $invalidConfig
+     * @dataProvider provideInvalidConfiguration
+     */
     #[DataProvider('provideInvalidConfiguration')]
     public function testInvalidConfiguration(string $expectedMessage, array $invalidConfig): void
     {
@@ -795,6 +806,9 @@ final class StrictUnifiedDiffOutputBuilderTest extends TestCase
         new StrictUnifiedDiffOutputBuilder($invalidConfig);
     }
 
+    /**
+     * @dataProvider provideCommonLineThresholdCases
+     */
     #[DataProvider('provideCommonLineThresholdCases')]
     public function testCommonLineThreshold(string $expected, string $from, string $to, int $threshold): void
     {
@@ -809,6 +823,9 @@ final class StrictUnifiedDiffOutputBuilderTest extends TestCase
         $this->assertSame($expected, $diff);
     }
 
+    /**
+     * @dataProvider provideContextLineConfigurationCases
+     */
     #[DataProvider('provideContextLineConfigurationCases')]
     public function testContextLineConfiguration(string $expected, string $from, string $to, int $contextLines, int $commonLineThreshold = 6): void
     {

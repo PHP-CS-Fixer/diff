@@ -69,6 +69,7 @@ final class DiffOnlyOutputBuilderTest extends TestCase
         ];
     }
 
+    /** @dataProvider textForNoNonDiffLinesProvider */
     #[DataProvider('textForNoNonDiffLinesProvider')]
     public function testDiffDoNotShowNonDiffLines(string $expected, string $from, string $to, string $header = ''): void
     {

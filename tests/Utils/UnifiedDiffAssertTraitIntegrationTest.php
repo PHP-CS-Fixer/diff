@@ -97,6 +97,9 @@ final class UnifiedDiffAssertTraitIntegrationTest extends TestCase
         $this->cleanUpTempFiles();
     }
 
+    /**
+     * @dataProvider provideFilePairsCases
+     */
     #[DataProvider('provideFilePairsCases')]
     public function testValidPatches(string $fileFrom, string $fileTo): void
     {

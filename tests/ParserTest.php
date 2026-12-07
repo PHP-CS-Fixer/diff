@@ -351,6 +351,7 @@ END;
 
     /**
      * @param list<Diff> $expected
+     * @dataProvider diffProvider
      */
     #[DataProvider('diffProvider')]
     public function testParser(string $diff, array $expected): void
