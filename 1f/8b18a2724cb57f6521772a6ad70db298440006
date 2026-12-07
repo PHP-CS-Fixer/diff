@@ -1,0 +1,14 @@
+.php-cs-fixer.dist.php
+  h_44235ea8856697 19,359-362
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1f8b18a2724cb57f6521772a6ad70db298440006",
+  "prompts": {},
+  "humans": {
+    "h_44235ea8856697": {
+      "author": "Dariusz Ruminski <dariusz.ruminski@gmail.com>"
+    }
+  }
+}
