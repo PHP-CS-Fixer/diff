@@ -21,12 +21,35 @@ use function preg_split;
  */
 final class Parser
 {
-    private const string LINE_BREAK       = '(\r\n|\r|\n)';
-    private const string FROM_FILE_HEADER = '#^---\h+"?(?P<file>[^\\v\\t"]+)#';
-    private const string TO_FILE_HEADER   = '#^\\+\\+\\+\\h+"?(?P<file>[^\\v\\t"]+)#';
-    private const string METADATA_HEADER  = '/^(?:diff --git |index [\da-f.]+|(?:---|\+\+\+) [ab]\/)/';
-    private const string CHUNK_HEADER     = '/^@@\s+-(?P<start>\d+)(?:,\s*(?P<startrange>\d+))?\s+\+(?P<end>\d+)(?:,\s*(?P<endrange>\d+))?\s+@@/';
-    private const string CHUNK_LINE       = '/^(?P<type>[+ -])?(?P<line>.*)/';
+    /**
+     * @var string
+     */
+    private const LINE_BREAK = '(\r\n|\r|\n)';
+
+    /**
+     * @var string
+     */
+    private const FROM_FILE_HEADER = '#^---\h+"?(?P<file>[^\\v\\t"]+)#';
+
+    /**
+     * @var string
+     */
+    private const TO_FILE_HEADER = '#^\\+\\+\\+\\h+"?(?P<file>[^\\v\\t"]+)#';
+
+    /**
+     * @var string
+     */
+    private const METADATA_HEADER = '/^(?:diff --git |index [\da-f.]+|(?:---|\+\+\+) [ab]\/)/';
+
+    /**
+     * @var string
+     */
+    private const CHUNK_HEADER = '/^@@\s+-(?P<start>\d+)(?:,\s*(?P<startrange>\d+))?\s+\+(?P<end>\d+)(?:,\s*(?P<endrange>\d+))?\s+@@/';
+
+    /**
+     * @var string
+     */
+    private const CHUNK_LINE = '/^(?P<type>[+ -])?(?P<line>.*)/';
 
     /**
      * @return list<Diff>
@@ -156,7 +179,7 @@ final class Parser
 
                 $diffLines[] = new Line($type, $match['line']);
 
-                $chunk?->setLines($diffLines);
+                ($nullsafeVariable1 = $chunk) ? $nullsafeVariable1->setLines($diffLines) : null;
             }
         }
 

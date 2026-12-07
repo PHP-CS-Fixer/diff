@@ -16,8 +16,8 @@ use function is_array;
 use function preg_match;
 use function preg_split;
 use function sprintf;
-use function str_starts_with;
 use function strlen;
+use function strncmp;
 use function substr;
 use RuntimeException;
 use UnexpectedValueException;
@@ -55,14 +55,20 @@ trait UnifiedDiffAssertTrait
 
         // check for header
         if ($lineCount > 1) {
-            $line1 = $lines[0] ?? throw new UnexpectedValueException('Line 1 missing.');
-            $line2 = $lines[1] ?? throw new UnexpectedValueException('Line 2 missing.');
+            if (!isset($lines[0])) {
+                throw new UnexpectedValueException('Line 1 missing.');
+            }
+            $line1 = $lines[0];
 
+            if (!isset($lines[1])) {
+                throw new UnexpectedValueException('Line 2 missing.');
+            }
+            $line2 = $lines[1];
             $this->unifiedDiffAssertLinePrefix($line1, 'Line 1.');
             $this->unifiedDiffAssertLinePrefix($line2, 'Line 2.');
 
-            if (str_starts_with($line1, '---')) {
-                if (!str_starts_with($line2, '+++')) {
+            if (strncmp($line1, '---', strlen('---')) === 0) {
+                if (strncmp($line2, '+++', strlen('+++')) !== 0) {
                     throw new UnexpectedValueException(sprintf("Line 1 indicates a header, so line 2 must start with \"+++\".\nLine 1: \"%s\"\nLine 2: \"%s\".", $line1, $line2));
                 }
 
@@ -82,7 +88,10 @@ trait UnifiedDiffAssertTrait
                 throw new UnexpectedValueException(sprintf('Unexpected line as 2 "No newline" markers have found, ". Line %d.', $lineNumber));
             }
 
-            $line = $lines[$lineNumber - 1] ?? throw new UnexpectedValueException(sprintf('Line %d missing.', $lineNumber)); // line numbers start by 1, array index at 0
+            if (!isset($lines[$lineNumber - 1])) {
+                throw new UnexpectedValueException(sprintf('Line %d missing.', $lineNumber));
+            }
+            $line = $lines[$lineNumber - 1]; // line numbers start by 1, array index at 0
             $type = $this->unifiedDiffAssertLinePrefix($line, sprintf('Line %d.', $lineNumber));
 
             if ($expectHunkHeader && '@' !== $type && '\\' !== $type) {
@@ -220,14 +229,14 @@ trait UnifiedDiffAssertTrait
      */
     private function unifiedDiffAssertHeaderLine(string $line, string $start, string $message): void
     {
-        if (!str_starts_with($line, $start)) {
+        if (strncmp($line, $start, strlen($start)) !== 0) {
             throw new UnexpectedValueException(sprintf('Expected header line to start with "%s", got "%s". %s', $start . ' ', $line, $message));
         }
 
         // sample "+++ from1.txt\t2017-08-24 19:51:29.383985722 +0200\n"
         $match = preg_match(
             "/^([^\t]*)(?:[\t]([\\S].*[\\S]))?\n$/",
-            substr($line, 4), // 4 === string length of "+++ " / "--- "
+            (string) substr($line, 4), // 4 === string length of "+++ " / "--- "
             $matches,
         );
 

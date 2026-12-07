@@ -11,9 +11,20 @@ namespace PhpCsFixer\Diff;
 
 final class Line
 {
-    public const int ADDED     = 1;
-    public const int REMOVED   = 2;
-    public const int UNCHANGED = 3;
+    /**
+     * @var int
+     */
+    public const ADDED = 1;
+
+    /**
+     * @var int
+     */
+    public const REMOVED = 2;
+
+    /**
+     * @var int
+     */
+    public const UNCHANGED = 3;
     private int $type;
     private string $content;
 

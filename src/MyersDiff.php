@@ -24,7 +24,7 @@ use function intdiv;
  *
  * @internal This class is not covered by the backward compatibility promise for PHPUnit
  */
-final readonly class MyersDiff
+final class MyersDiff
 {
     /**
      * @param list<mixed> $from

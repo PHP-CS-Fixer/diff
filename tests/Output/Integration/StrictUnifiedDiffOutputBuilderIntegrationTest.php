@@ -19,6 +19,10 @@ use function preg_split;
 use function realpath;
 use function sprintf;
 use function unlink;
+use PhpCsFixer\Diff\Differ;
+use PhpCsFixer\Diff\MyersDiff;
+use PhpCsFixer\Diff\Utils\FileUtils;
+use PhpCsFixer\Diff\Utils\UnifiedDiffAssertTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresOperatingSystem;
@@ -27,10 +31,6 @@ use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
-use PhpCsFixer\Diff\Differ;
-use PhpCsFixer\Diff\MyersDiff;
-use PhpCsFixer\Diff\Utils\FileUtils;
-use PhpCsFixer\Diff\Utils\UnifiedDiffAssertTrait;
 use SplFileInfo;
 use Symfony\Component\Process\Process;
 
@@ -132,7 +132,7 @@ final class StrictUnifiedDiffOutputBuilderIntegrationTest extends TestCase
         $from = FileUtils::getFileContent($fileFrom);
         $to   = FileUtils::getFileContent($fileTo);
 
-        $diff = new Differ(new StrictUnifiedDiffOutputBuilder(['fromFile' => 'Original', 'toFile' => 'New']))->diff($from, $to);
+        $diff = (new Differ(new StrictUnifiedDiffOutputBuilder(['fromFile' => 'Original', 'toFile' => 'New'])))->diff($from, $to);
 
         if ('' === $diff && $from === $to) {
             // odd case: test after executing as it is more efficient than to read the files and check the contents every time
@@ -151,7 +151,7 @@ final class StrictUnifiedDiffOutputBuilderIntegrationTest extends TestCase
         $from = FileUtils::getFileContent($fileFrom);
         $to   = FileUtils::getFileContent($fileTo);
 
-        $diff = new Differ(new StrictUnifiedDiffOutputBuilder(['fromFile' => 'Original', 'toFile' => 'New']))->diff($from, $to);
+        $diff = (new Differ(new StrictUnifiedDiffOutputBuilder(['fromFile' => 'Original', 'toFile' => 'New'])))->diff($from, $to);
 
         if ('' === $diff && $from === $to) {
             // odd case: test after executing as it is more efficient than to read the files and check the contents every time
@@ -165,6 +165,7 @@ final class StrictUnifiedDiffOutputBuilderIntegrationTest extends TestCase
 
     /**
      * @param null|array<string, mixed> $options
+     *
      * @dataProvider provideBasicDiffGeneration
      * @dataProvider provideOutputBuildingCases
      * @dataProvider provideSample
@@ -179,6 +180,7 @@ final class StrictUnifiedDiffOutputBuilderIntegrationTest extends TestCase
 
     /**
      * @param null|array<string, mixed> $options
+     *
      * @dataProvider provideBasicDiffGeneration
      * @dataProvider provideOutputBuildingCases
      * @dataProvider provideSample

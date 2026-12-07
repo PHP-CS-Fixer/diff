@@ -57,7 +57,7 @@ final class ChunkTest extends TestCase
     public function testCanBeIterated(): void
     {
         $line  = new Line;
-        $chunk = new Chunk(lines: [$line]);
+        $chunk = new Chunk(0, 1, 0, 1, [$line]);
 
         foreach ($chunk as $index => $_line) {
             $this->assertSame(0, $index);

@@ -14,9 +14,10 @@ use function fclose;
 use function fopen;
 use function fwrite;
 use function is_resource;
-use function str_ends_with;
 use function stream_get_contents;
+use function strlen;
 use function substr;
+use function substr_compare;
 use PhpCsFixer\Diff\Differ;
 
 /**
@@ -44,7 +45,7 @@ final class DiffOnlyOutputBuilder implements DiffOutputBuilderInterface
         if ('' !== $this->header) {
             fwrite($buffer, $this->header);
 
-            if (!str_ends_with($this->header, "\n")) {
+            if (substr_compare($this->header, "\n", -strlen("\n")) !== 0) {
                 fwrite($buffer, "\n");
             }
         }

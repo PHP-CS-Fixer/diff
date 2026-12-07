@@ -14,14 +14,14 @@ use function preg_quote;
 use function sprintf;
 use function substr;
 use function time;
-use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\UsesClass;
-use PHPUnit\Framework\TestCase;
 use PhpCsFixer\Diff\ConfigurationException;
 use PhpCsFixer\Diff\Differ;
 use PhpCsFixer\Diff\MyersDiff;
 use PhpCsFixer\Diff\Utils\UnifiedDiffAssertTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\UsesClass;
+use PHPUnit\Framework\TestCase;
 use SplFileInfo;
 
 #[CoversClass(StrictUnifiedDiffOutputBuilder::class)]
@@ -552,6 +552,7 @@ final class StrictUnifiedDiffOutputBuilderTest extends TestCase
 
     /**
      * @param array<string, mixed> $options
+     *
      * @dataProvider provideOutputBuildingCases
      */
     #[DataProvider('provideOutputBuildingCases')]
@@ -565,6 +566,7 @@ final class StrictUnifiedDiffOutputBuilderTest extends TestCase
 
     /**
      * @param array<string, mixed> $options
+     *
      * @dataProvider provideSample
      */
     #[DataProvider('provideSample')]
@@ -598,6 +600,7 @@ final class StrictUnifiedDiffOutputBuilderTest extends TestCase
 
     /**
      * @param array<string, mixed> $config
+     *
      * @dataProvider provideConfiguredDiffGeneration
      */
     #[DataProvider('provideConfiguredDiffGeneration')]
@@ -795,6 +798,7 @@ final class StrictUnifiedDiffOutputBuilderTest extends TestCase
 
     /**
      * @param array<string, mixed> $invalidConfig
+     *
      * @dataProvider provideInvalidConfiguration
      */
     #[DataProvider('provideInvalidConfiguration')]

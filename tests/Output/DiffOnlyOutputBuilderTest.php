@@ -9,12 +9,12 @@
  */
 namespace PhpCsFixer\Diff\Output;
 
+use PhpCsFixer\Diff\Differ;
+use PhpCsFixer\Diff\MyersDiff;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
-use PhpCsFixer\Diff\Differ;
-use PhpCsFixer\Diff\MyersDiff;
 
 #[CoversClass(DiffOnlyOutputBuilder::class)]
 #[UsesClass(Differ::class)]

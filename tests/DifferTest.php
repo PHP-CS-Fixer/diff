@@ -9,13 +9,13 @@
  */
 namespace PhpCsFixer\Diff;
 
+use PhpCsFixer\Diff\Output\StrictUnifiedDiffOutputBuilder;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Small;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionObject;
-use PhpCsFixer\Diff\Output\StrictUnifiedDiffOutputBuilder;
 
 #[CoversClass(Differ::class)]
 #[CoversClass(StrictUnifiedDiffOutputBuilder::class)]
@@ -354,10 +354,11 @@ EOF
      * @param list<array{0: mixed, 1: int}>        $expected
      * @param array<int|string, int|string>|string $from
      * @param array<int|string, int|string>|string $to
+     *
      * @dataProvider arrayProvider
      */
     #[DataProvider('arrayProvider')]
-    public function testArrayRepresentationOfDiffCanBeRendered(array $expected, array|string $from, array|string $to): void
+    public function testArrayRepresentationOfDiffCanBeRendered(array $expected, $from, $to): void
     {
         $this->assertSame($expected, $this->differ->diffToArray($from, $to));
     }
@@ -386,6 +387,7 @@ EOF
 
     /**
      * @param list<string> $expected
+     *
      * @dataProvider provideSplitStringByLinesCases
      */
     #[DataProvider('provideSplitStringByLinesCases')]

@@ -23,9 +23,10 @@ use function is_string;
 use function max;
 use function min;
 use function sprintf;
-use function str_ends_with;
 use function stream_get_contents;
+use function strlen;
 use function substr;
+use function substr_compare;
 use PhpCsFixer\Diff\ConfigurationException;
 use PhpCsFixer\Diff\Differ;
 
@@ -150,7 +151,7 @@ final class StrictUnifiedDiffOutputBuilder implements DiffOutputBuilderInterface
         if ('' !== $this->header) {
             fwrite($buffer, $this->header);
 
-            if (!str_ends_with($this->header, "\n")) {
+            if (substr_compare($this->header, "\n", -strlen("\n")) !== 0) {
                 fwrite($buffer, "\n");
             }
         }
@@ -177,9 +178,10 @@ final class StrictUnifiedDiffOutputBuilder implements DiffOutputBuilderInterface
     }
 
     /**
+     * @param mixed                                   $output
      * @param non-empty-list<array{0: mixed, 1: int}> $diff
      */
-    private function writeDiffHunks(mixed $output, array $diff): void
+    private function writeDiffHunks($output, array $diff): void
     {
         assert(is_resource($output));
 
@@ -331,6 +333,7 @@ final class StrictUnifiedDiffOutputBuilder implements DiffOutputBuilderInterface
 
     /**
      * @param list<array{0: mixed, 1: int}> $diff
+     * @param mixed                         $output
      */
     private function writeHunk(
         array $diff,
@@ -340,7 +343,7 @@ final class StrictUnifiedDiffOutputBuilder implements DiffOutputBuilderInterface
         int $fromRange,
         int $toStart,
         int $toRange,
-        mixed $output
+        $output
     ): void {
         assert(is_resource($output));
 

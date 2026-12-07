@@ -22,17 +22,37 @@ use function key;
 use function preg_split;
 use function prev;
 use function reset;
-use function str_ends_with;
+use function strlen;
 use function substr;
+use function substr_compare;
 use PhpCsFixer\Diff\Output\DiffOutputBuilderInterface;
 
 final class Differ
 {
-    public const int OLD                     = 0;
-    public const int ADDED                   = 1;
-    public const int REMOVED                 = 2;
-    public const int DIFF_LINE_END_WARNING   = 3;
-    public const int NO_LINE_END_EOF_WARNING = 4;
+    /**
+     * @var int
+     */
+    public const OLD = 0;
+
+    /**
+     * @var int
+     */
+    public const ADDED = 1;
+
+    /**
+     * @var int
+     */
+    public const REMOVED = 2;
+
+    /**
+     * @var int
+     */
+    public const DIFF_LINE_END_WARNING = 3;
+
+    /**
+     * @var int
+     */
+    public const NO_LINE_END_EOF_WARNING = 4;
     private DiffOutputBuilderInterface $outputBuilder;
 
     public function __construct(DiffOutputBuilderInterface $outputBuilder)
@@ -44,7 +64,7 @@ final class Differ
      * @param array<int|string, int|string>|string $from
      * @param array<int|string, int|string>|string $to
      */
-    public function diff(array|string $from, array|string $to): string
+    public function diff($from, $to): string
     {
         $diff = $this->diffToArray($from, $to);
 
@@ -57,7 +77,7 @@ final class Differ
      *
      * @return list<array{0: mixed, 1: int}>
      */
-    public function diffToArray(array|string $from, array|string $to): array
+    public function diffToArray($from, $to): array
     {
         if (is_string($from)) {
             $from = $this->splitStringByLines($from);
@@ -136,11 +156,23 @@ final class Differ
         if (array_any($newLineBreaks, static fn (bool $set, string $break) => !isset($oldLineBreaks[$break]))) {
             return true;
         }
+        $found = false;
 
-        return array_any($oldLineBreaks, static fn (bool $set, string $break) => !isset($newLineBreaks[$break]));
+        foreach ($oldLineBreaks as $break => $set) {
+            if (!isset($newLineBreaks[$break])) {
+                $found = true;
+
+                break;
+            }
+        }
+
+        return $found;
     }
 
-    private function getLinebreak(int|string $line): string
+    /**
+     * @param int|string $line
+     */
+    private function getLinebreak($line): string
     {
         if (!is_string($line)) {
             return '';
@@ -156,7 +188,7 @@ final class Differ
             return '';
         }
 
-        if (str_ends_with($line, "\r\n")) {
+        if (substr_compare($line, "\r\n", -strlen("\r\n")) === 0) {
             return "\r\n";
         }
 

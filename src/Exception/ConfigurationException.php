@@ -16,7 +16,10 @@ use InvalidArgumentException;
 
 final class ConfigurationException extends InvalidArgumentException implements Exception
 {
-    public function __construct(string $option, string $expected, mixed $value, int $code = 0, ?\Exception $previous = null)
+    /**
+     * @param mixed $value
+     */
+    public function __construct(string $option, string $expected, $value, int $code = 0, ?\Exception $previous = null)
     {
         parent::__construct(
             sprintf(
