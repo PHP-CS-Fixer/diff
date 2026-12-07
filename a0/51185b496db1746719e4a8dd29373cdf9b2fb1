@@ -1,0 +1,66 @@
+src/Exception/NoMiddleSnakeFoundException.php
+  h_44235ea8856697 10
+src/Exception/Exception.php
+  h_44235ea8856697 10
+src/Parser.php
+  h_44235ea8856697 10
+tests/Output/DiffOnlyOutputBuilderTest.php
+  h_44235ea8856697 10,16-17
+src/Chunk.php
+  h_44235ea8856697 10
+src/Differ.php
+  h_44235ea8856697 10,27
+tests/DifferTest.php
+  h_44235ea8856697 10,18
+src/Exception/ConfigurationException.php
+  h_44235ea8856697 10
+tests/Exception/ConfigurationExceptionTest.php
+  h_44235ea8856697 10
+tests/ParserTest.php
+  h_44235ea8856697 10,22,44
+src/Diff.php
+  h_44235ea8856697 10
+tests/Utils/UnifiedDiffAssertTrait.php
+  h_44235ea8856697 10
+tests/Output/StrictUnifiedDiffOutputBuilderDataProvider.php
+  h_44235ea8856697 10
+tests/Utils/FileUtils.php
+  h_44235ea8856697 10
+tests/Output/StrictUnifiedDiffOutputBuilderTest.php
+  h_44235ea8856697 10,21-24
+src/Line.php
+  h_44235ea8856697 10
+tests/ChunkTest.php
+  h_44235ea8856697 10
+tests/Output/Integration/StrictUnifiedDiffOutputBuilderIntegrationTest.php
+  h_44235ea8856697 10,30-33
+tests/Utils/UnifiedDiffAssertTraitIntegrationTest.php
+  h_44235ea8856697 10
+src/MyersDiff.php
+  h_44235ea8856697 10
+tests/MyersDiffTest.php
+  h_44235ea8856697 10
+src/Output/DiffOnlyOutputBuilder.php
+  h_44235ea8856697 10,20
+src/Output/StrictUnifiedDiffOutputBuilder.php
+  h_44235ea8856697 10,29-30
+tests/Utils/UnifiedDiffAssertTraitTest.php
+  h_44235ea8856697 10
+src/Output/DiffOutputBuilderInterface.php
+  h_44235ea8856697 10
+tests/LineTest.php
+  h_44235ea8856697 10
+tests/DiffTest.php
+  h_44235ea8856697 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a051185b496db1746719e4a8dd29373cdf9b2fb1",
+  "prompts": {},
+  "humans": {
+    "h_44235ea8856697": {
+      "author": "Dariusz Ruminski <dariusz.ruminski@gmail.com>"
+    }
+  }
+}
