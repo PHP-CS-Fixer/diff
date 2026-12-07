@@ -1,7 +1,7 @@
 composer.json
   h_44235ea8856697 27
 rector.php
-  h_44235ea8856697 1-21
+  h_44235ea8856697 1-21,1-5,6,7-15,16-18,19-21
 ---
 {
   "schema_version": "authorship/3.0.0",
