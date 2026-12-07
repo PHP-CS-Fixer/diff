@@ -1,8 +1,8 @@
 {
-    "name": "sebastian/diff",
-    "description": "Diff implementation",
+    "name": "php-cs-fixer/diff",
+    "description": "sebastian/diff backported to support older PHP",
     "keywords": ["diff", "udiff", "unidiff", "unified diff"],
-    "homepage": "https://github.com/sebastianbergmann/diff",
+    "homepage": "https://github.com/PHP-CS-Fixer/diff",
     "license": "BSD-3-Clause",
     "authors": [
         {
@@ -14,24 +14,17 @@
             "email": "mail@kore-nordmann.de"
         }
     ],
-    "support": {
-        "issues": "https://github.com/sebastianbergmann/diff/issues",
-        "security": "https://github.com/sebastianbergmann/diff/security/policy"
-    },
     "prefer-stable": true,
     "config": {
-        "platform": {
-            "php": "8.4.1"
-        },
         "optimize-autoloader": true,
         "sort-packages": true
     },
     "require": {
-        "php": ">=8.4"
+        "php": "^7.4 || ^8.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^13.3.1",
-        "symfony/process": "^7.4.17"
+        "phpunit/phpunit": "*",
+        "symfony/process": "^5.4.54 || ^6.4.49 || ^7.4.22 || ^8.1.10"
     },
     "autoload": {
         "classmap": [
