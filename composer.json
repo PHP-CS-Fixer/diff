@@ -24,6 +24,7 @@
     },
     "require-dev": {
         "phpunit/phpunit": "*",
+        "rector/rector": "^2.9",
         "symfony/process": "^5.4.54 || ^6.4.49 || ^7.4.22 || ^8.1.10"
     },
     "autoload": {
