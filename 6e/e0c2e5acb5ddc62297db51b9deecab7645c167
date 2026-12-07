@@ -1,0 +1,27 @@
+tests/Output/Integration/StrictUnifiedDiffOutputBuilderIntegrationTest.php
+  h_44235ea8856697 128,147,168-170,182-184,194-196
+tests/Output/StrictUnifiedDiffOutputBuilderTest.php
+  h_44235ea8856697 555,568,584-586,600-601,797-798,809-811,826-828
+  h_44235ea8856697 599,602,796,799
+tests/Utils/UnifiedDiffAssertTraitTest.php
+  h_44235ea8856697 55-57
+tests/Utils/UnifiedDiffAssertTraitIntegrationTest.php
+  h_44235ea8856697 100-102
+tests/ParserTest.php
+  h_44235ea8856697 354
+tests/DifferTest.php
+  h_44235ea8856697 357,365,389
+tests/Output/DiffOnlyOutputBuilderTest.php
+  h_44235ea8856697 72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6ee0c2e5acb5ddc62297db51b9deecab7645c167",
+  "prompts": {},
+  "humans": {
+    "h_44235ea8856697": {
+      "author": "Dariusz Ruminski <dariusz.ruminski@gmail.com>"
+    }
+  }
+}
