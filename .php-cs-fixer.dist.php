@@ -16,6 +16,7 @@ $finder = PhpCsFixer\Finder::create()
 
 $config = new PhpCsFixer\Config;
 $config->setFinder($finder)
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setRiskyAllowed(true)
     ->setRules([
         'align_multiline_comment' => true,
@@ -355,6 +356,10 @@ $config->setFinder($finder)
         ],
         'void_return' => true,
         'whitespace_after_comma_in_array' => true,
+        // manual adjustments
+        'php_unit_attributes' => [
+            'keep_annotations' => true,
+        ],
     ]);
 
 $config->setCacheFile(__DIR__ . '/.php-cs-fixer.cache/' . json_decode((string) @file_get_contents('composer.json'), true)["extra"]["branch-alias"]["dev-main"] ?? 'unknown');
