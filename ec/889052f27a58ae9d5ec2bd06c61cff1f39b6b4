@@ -1,0 +1,16 @@
+rector.php
+  h_44235ea8856697 1-17
+composer.json
+  h_44235ea8856697 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ec889052f27a58ae9d5ec2bd06c61cff1f39b6b4",
+  "prompts": {},
+  "humans": {
+    "h_44235ea8856697": {
+      "author": "Dariusz Ruminski <dariusz.ruminski@gmail.com>"
+    }
+  }
+}
