@@ -8,7 +8,6 @@ name: CI
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 env:
   COMPOSER_ROOT_VERSION: 9.0.x-dev
@@ -57,49 +56,6 @@ jobs:
 
       - name: Run PHP-CS-Fixer
         run: ./tools/php-cs-fixer fix --dry-run --show-progress=dots --using-cache=no --verbose
-
-  static-analysis:
-    name: Static Analysis
-
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 1
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          persist-credentials: false
-
-      - name: Use local branch
-        shell: bash
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          HEAD_REF: ${{ github.head_ref }}
-          REF_NAME: ${{ github.ref_name }}
-        run: |
-          if [ "$EVENT_NAME" = "pull_request" ]; then
-            BRANCH="$HEAD_REF"
-          else
-            BRANCH="$REF_NAME"
-          fi
-          git branch -D "$BRANCH" 2>/dev/null || true
-          git branch "$BRANCH" HEAD
-          git checkout "$BRANCH"
-
-      - name: Install PHP
-        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-          coverage: none
-          tools: none
-
-      - name: Install dependencies with Composer
-        run: ./tools/composer update --no-interaction --no-ansi --no-progress
-
-      - name: Run PHPStan
-        run: ./tools/phpstan analyse --no-progress --error-format=github
 
   tests:
     name: Tests

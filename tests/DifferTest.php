@@ -9,6 +9,7 @@
  */
 namespace PhpCsFixer\Diff;
 
+use const PHP_VERSION_ID;
 use PhpCsFixer\Diff\Output\StrictUnifiedDiffOutputBuilder;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -395,6 +396,10 @@ EOF
     {
         $reflection = new ReflectionObject($this->differ);
         $method     = $reflection->getMethod('splitStringByLines');
+
+        if (PHP_VERSION_ID < 8_01_00) {
+            $method->setAccessible(true); // @phpstan-ignore method.deprecated
+        }
 
         $this->assertSame($expected, $method->invoke($this->differ, $input));
     }

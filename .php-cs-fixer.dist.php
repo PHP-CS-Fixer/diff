@@ -360,6 +360,7 @@ $config->setFinder($finder)
         'php_unit_attributes' => [
             'keep_annotations' => true,
         ],
+        'get_class_to_class_keyword' => false,
     ]);
 
 $config->setCacheFile(__DIR__ . '/.php-cs-fixer.cache/' . json_decode((string) @file_get_contents('composer.json'), true)["extra"]["branch-alias"]["dev-main"] ?? 'unknown');
