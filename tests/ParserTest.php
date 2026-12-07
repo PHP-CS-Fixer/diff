@@ -7,7 +7,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace SebastianBergmann\Diff;
+namespace PhpCsFixer\Diff;
 
 use function count;
 use function is_array;
@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\Small;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
-use SebastianBergmann\Diff\Utils\FileUtils;
+use PhpCsFixer\Diff\Utils\FileUtils;
 
 #[CoversClass(Parser::class)]
 #[UsesClass(Chunk::class)]
@@ -41,7 +41,7 @@ final class ParserTest extends TestCase
     public static function diffProvider(): array
     {
         $diff = unserialize(FileUtils::getFileContent(__DIR__ . '/fixtures/serialized_diff.bin'));
-
+var_dump(($diff[0])::class);
         if (!is_array($diff) || !isset($diff[0]) || !($diff[0] instanceof Diff)) {
             throw new RuntimeException('Invalid serialized diff fixture.');
         }

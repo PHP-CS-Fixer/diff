@@ -7,14 +7,14 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace SebastianBergmann\Diff\Output;
+namespace PhpCsFixer\Diff\Output;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
-use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\MyersDiff;
+use PhpCsFixer\Diff\Differ;
+use PhpCsFixer\Diff\MyersDiff;
 
 #[CoversClass(DiffOnlyOutputBuilder::class)]
 #[UsesClass(Differ::class)]

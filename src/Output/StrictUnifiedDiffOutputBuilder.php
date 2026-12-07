@@ -7,7 +7,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace SebastianBergmann\Diff\Output;
+namespace PhpCsFixer\Diff\Output;
 
 use function array_merge;
 use function array_splice;
@@ -26,8 +26,8 @@ use function sprintf;
 use function str_ends_with;
 use function stream_get_contents;
 use function substr;
-use SebastianBergmann\Diff\ConfigurationException;
-use SebastianBergmann\Diff\Differ;
+use PhpCsFixer\Diff\ConfigurationException;
+use PhpCsFixer\Diff\Differ;
 
 /**
  * Strict Unified diff output builder.

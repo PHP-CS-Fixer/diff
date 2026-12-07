@@ -7,7 +7,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace SebastianBergmann\Diff;
+namespace PhpCsFixer\Diff;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\Small;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionObject;
-use SebastianBergmann\Diff\Output\StrictUnifiedDiffOutputBuilder;
+use PhpCsFixer\Diff\Output\StrictUnifiedDiffOutputBuilder;
 
 #[CoversClass(Differ::class)]
 #[CoversClass(StrictUnifiedDiffOutputBuilder::class)]

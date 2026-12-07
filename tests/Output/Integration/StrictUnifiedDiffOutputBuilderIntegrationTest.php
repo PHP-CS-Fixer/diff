@@ -7,7 +7,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace SebastianBergmann\Diff\Output;
+namespace PhpCsFixer\Diff\Output;
 
 use const PREG_SPLIT_DELIM_CAPTURE;
 use const PREG_SPLIT_NO_EMPTY;
@@ -27,10 +27,10 @@ use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
-use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\MyersDiff;
-use SebastianBergmann\Diff\Utils\FileUtils;
-use SebastianBergmann\Diff\Utils\UnifiedDiffAssertTrait;
+use PhpCsFixer\Diff\Differ;
+use PhpCsFixer\Diff\MyersDiff;
+use PhpCsFixer\Diff\Utils\FileUtils;
+use PhpCsFixer\Diff\Utils\UnifiedDiffAssertTrait;
 use SplFileInfo;
 use Symfony\Component\Process\Process;
 

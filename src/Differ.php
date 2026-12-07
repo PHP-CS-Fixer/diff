@@ -7,7 +7,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace SebastianBergmann\Diff;
+namespace PhpCsFixer\Diff;
 
 use const PREG_SPLIT_DELIM_CAPTURE;
 use const PREG_SPLIT_NO_EMPTY;
@@ -24,7 +24,7 @@ use function prev;
 use function reset;
 use function str_ends_with;
 use function substr;
-use SebastianBergmann\Diff\Output\DiffOutputBuilderInterface;
+use PhpCsFixer\Diff\Output\DiffOutputBuilderInterface;
 
 final class Differ
 {

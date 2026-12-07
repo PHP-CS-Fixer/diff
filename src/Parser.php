@@ -7,7 +7,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace SebastianBergmann\Diff;
+namespace PhpCsFixer\Diff;
 
 use const PREG_UNMATCHED_AS_NULL;
 use function array_pop;

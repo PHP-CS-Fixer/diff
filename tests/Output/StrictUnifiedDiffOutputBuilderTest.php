@@ -7,7 +7,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace SebastianBergmann\Diff\Output;
+namespace PhpCsFixer\Diff\Output;
 
 use function array_merge;
 use function preg_quote;
@@ -18,10 +18,10 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
-use SebastianBergmann\Diff\ConfigurationException;
-use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\MyersDiff;
-use SebastianBergmann\Diff\Utils\UnifiedDiffAssertTrait;
+use PhpCsFixer\Diff\ConfigurationException;
+use PhpCsFixer\Diff\Differ;
+use PhpCsFixer\Diff\MyersDiff;
+use PhpCsFixer\Diff\Utils\UnifiedDiffAssertTrait;
 use SplFileInfo;
 
 #[CoversClass(StrictUnifiedDiffOutputBuilder::class)]
