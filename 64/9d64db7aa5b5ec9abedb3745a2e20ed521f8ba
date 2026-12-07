@@ -1,0 +1,16 @@
+src/Exception/ConfigurationException.php
+  h_44235ea8856697 30
+composer.json
+  h_44235ea8856697 23-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "649d64db7aa5b5ec9abedb3745a2e20ed521f8ba",
+  "prompts": {},
+  "humans": {
+    "h_44235ea8856697": {
+      "author": "Dariusz Ruminski <dariusz.ruminski@gmail.com>"
+    }
+  }
+}
